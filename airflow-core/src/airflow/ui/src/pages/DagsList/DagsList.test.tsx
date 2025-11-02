@@ -19,11 +19,40 @@
 import "@testing-library/jest-dom";
 import { render, screen, waitFor } from "@testing-library/react";
 import { describe, it, expect } from "vitest";
+import { server } from "src/mocks/server";
+import { rest } from "msw";
 
 import { AppWrapper } from "src/utils/AppWrapper";
 
 describe("Dag Filters", () => {
   it("Filter by selected last run state", async () => {
+    server.use(
+      rest.get("*/dags", (req, res, ctx) => {
+        const state = req.url.searchParams.get("state");
+        if (state === "success") {
+          return res(
+            ctx.json({
+              dags: [{ dag_id: "tutorial_taskflow_api_success" }],
+              total_entries: 1,
+            })
+          );
+        }
+        if (state === "failed") {
+          return res(
+            ctx.json({
+              dags: [{ dag_id: "tutorial_taskflow_api_failed" }],
+              total_entries: 1,
+            })
+          );
+        }
+        return res(
+          ctx.json({
+            dags: [],
+            total_entries: 0,
+          })
+        );
+      })
+    );
     render(<AppWrapper initialEntries={["/dags"]} />);
 
     await waitFor(() => expect(screen.getByTestId("dags-success-filter")).toBeInTheDocument());

@@ -16,7 +16,7 @@
  * specific language governing permissions and limitations
  * under the License.
  */
-import { Box, HStack, Skeleton, SimpleGrid } from "@chakra-ui/react";
+import { Box, Flex, HStack, Skeleton } from "@chakra-ui/react";
 import dayjs from "dayjs";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -25,6 +25,7 @@ import { useParams } from "react-router-dom";
 import { useTaskInstanceServiceGetTaskInstances } from "openapi/queries";
 import { DurationChart } from "src/components/DurationChart";
 import { NeedsReviewButton } from "src/components/NeedsReviewButton";
+import { PluginOutlet } from "src/components/PluginOutlet";
 import TimeRangeSelector from "src/components/TimeRangeSelector";
 import { TrendCountButton } from "src/components/TrendCountButton";
 import { SearchParamsKeys } from "src/constants/searchParams";
@@ -82,7 +83,7 @@ export const Overview = () => {
           startDate={startDate}
         />
       </Box>
-      <HStack flexWrap="wrap">
+      <Flex alignItems="flex-start" flexWrap="wrap" gap={5} my={5}>
         <TrendCountButton
           colorPalette={(failedTaskInstances?.total_entries ?? 0) === 0 ? "green" : "red"}
           count={failedTaskInstances?.total_entries ?? 0}
@@ -100,16 +101,15 @@ export const Overview = () => {
           }}
           startDate={startDate}
         />
-      </HStack>
-      <SimpleGrid columns={3} gap={5} my={5}>
-        <Box borderRadius={4} borderStyle="solid" borderWidth={1} p={2} width="350px">
+        <Box borderRadius={4} borderStyle="solid" borderWidth={1} minWidth="350px" p={2}>
           {isLoadingTaskInstances ? (
             <Skeleton height="200px" w="full" />
           ) : (
             <DurationChart entries={tiData?.task_instances.slice().reverse()} kind="Task Instance" />
           )}
         </Box>
-      </SimpleGrid>
+        <PluginOutlet />
+      </Flex>
     </Box>
   );
 };

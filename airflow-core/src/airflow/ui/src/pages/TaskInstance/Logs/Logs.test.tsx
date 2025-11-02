@@ -21,10 +21,22 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { describe, it, expect, beforeAll } from "vitest";
 
 import { AppWrapper } from "src/utils/AppWrapper";
+import { server } from "src/mocks/server";
+import { rest } from "msw";
 
 const ITEM_HEIGHT = 20;
 
 beforeAll(() => {
+  server.use(
+    rest.get("*/dags/:dagId/dagRuns/:dagRunId/taskInstances/:taskId/logs/:taskTryNumber", (req, res, ctx) => {
+      return res(
+        ctx.json({
+          content: "log content",
+          continuation_token: "token",
+        })
+      );
+    })
+  );
   Object.defineProperty(HTMLElement.prototype, "offsetHeight", {
     value: ITEM_HEIGHT,
   });

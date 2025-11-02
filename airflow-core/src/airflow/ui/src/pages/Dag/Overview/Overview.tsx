@@ -16,7 +16,7 @@
  * specific language governing permissions and limitations
  * under the License.
  */
-import { Box, HStack, Skeleton } from "@chakra-ui/react";
+import { Box, Flex, HStack, Skeleton } from "@chakra-ui/react";
 import dayjs from "dayjs";
 import { lazy, useState, Suspense } from "react";
 import { useTranslation } from "react-i18next";
@@ -31,6 +31,7 @@ import {
 import { AssetEvents } from "src/components/Assets/AssetEvents";
 import { DurationChart } from "src/components/DurationChart";
 import { NeedsReviewButton } from "src/components/NeedsReviewButton";
+import { PluginOutlet } from "src/components/PluginOutlet";
 import TimeRangeSelector from "src/components/TimeRangeSelector";
 import { TrendCountButton } from "src/components/TrendCountButton";
 import { SearchParamsKeys } from "src/constants/searchParams";
@@ -87,7 +88,7 @@ export const Overview = () => {
           startDate={startDate}
         />
       </Box>
-      <HStack flexWrap="wrap">
+      <Flex alignItems="flex-start" flexWrap="wrap" gap={5} my={5}>
         <TrendCountButton
           colorPalette={(failedTasks?.total_entries ?? 0) === 0 ? "green" : "failed"}
           count={failedTasks?.total_entries ?? 0}
@@ -118,9 +119,7 @@ export const Overview = () => {
           }}
           startDate={startDate}
         />
-      </HStack>
-      <HStack alignItems="flex-start" flexWrap="wrap">
-        <Box borderRadius={4} borderStyle="solid" borderWidth={1} p={2} width="350px">
+        <Box borderRadius={4} borderStyle="solid" borderWidth={1} minWidth="350px" p={2}>
           {isLoadingRuns ? (
             <Skeleton height="200px" w="full" />
           ) : (
@@ -136,7 +135,8 @@ export const Overview = () => {
             titleKey="dag:overview.charts.assetEvent"
           />
         ) : undefined}
-      </HStack>
+        <PluginOutlet />
+      </Flex>
       <Suspense fallback={<Skeleton height="100px" width="full" />}>
         <FailedLogs failedTasks={failedTasks} />
       </Suspense>
