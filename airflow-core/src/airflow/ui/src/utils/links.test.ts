@@ -244,5 +244,15 @@ describe("buildTaskInstanceUrl", () => {
         taskId: "new_group",
       }),
     ).toBe("/dags/new_dag/runs/new_run/tasks/group/new_group/mapped/3/events");
+
+    // Plugin routes
+    expect(
+      buildTaskInstanceUrl({
+        currentPathname: "/dags/old/runs/old/tasks/task1/plugin/my-plugin",
+        dagId: "new_dag",
+        runId: "new_run",
+        taskId: "new_task",
+      }),
+    ).toBe("/dags/new_dag/runs/new_run/tasks/new_task/plugin/my-plugin");
   });
 });
